@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI股判斷力健診｜商周 × 財經M平方</title>
+  <meta name="description" content="6道情境題，找出你判斷AI股的真實盲點。不考知識，只看你怎麼做決定。">
+  <meta property="og:title" content="AI股判斷力健診｜商周 × 財經M平方">
+  <meta property="og:description" content="6道情境題，找出你判斷AI股的真實盲點。不考知識，只看你怎麼做決定。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <style>
+    :root {
+      /* Design tokens */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --color-text-primary: #111111;
+      --color-text-secondary: #4B4B4B;
+      --color-text-tertiary: #8A8A8A;
+      --color-background-primary: #FFFFFF;
+      --color-background-secondary: #F7F7F5;
+      --color-border-tertiary: #E8E8E5;
+      --color-border-secondary: #D0D0CB;
+      --border-radius-lg: 12px;
+      --border-radius-md: 8px;
+
+      /* Brand tokens */
+      --bw-red: #C0001E;
+      --bw-red-light: #FBEAED;
+      --bw-red-mid: #E8002233;
+      --mm-green: #0F6E56;
+      --mm-green-light: #E1F5EE;
+      --mm-green-mid: #1D9E7533;
+      --bw-red-text: #7A0012;
+      --mm-green-text: #085041;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-background-secondary);
+      min-height: 100vh;
+      padding: 1rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    .wrap { padding: 1.5rem 0; max-width: 640px; margin: 0 auto; font-family: var(--font-sans); }
+
+    /* header */
+    .brand-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1.25rem; }
+    .brand-pill { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 20px; }
+    .bw-pill { background: var(--bw-red-light); color: var(--bw-red-text); border: 0.5px solid var(--bw-red); }
+    .mm-pill { background: var(--mm-green-light); color: var(--mm-green-text); border: 0.5px solid var(--mm-green); }
+    .x-sep { font-size: 13px; color: var(--color-text-tertiary); font-weight: 500; }
+
+    .hdr { text-align: center; margin-bottom: 2rem; }
+    .hdr h1 { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.4rem; }
+    .hdr p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.65; }
+
+    /* progress */
+    .prog-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 6px; }
+    .prog-track { height: 4px; background: var(--color-background-secondary); border-radius: 2px; overflow: hidden; margin-bottom: 2rem; border: 0.5px solid var(--color-border-tertiary); }
+    .prog-fill { height: 100%; border-radius: 2px; background: var(--bw-red); transition: width .4s ease; }
+
+    /* question */
+    .q-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 1rem; }
+    .q-tag { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: .04em; margin-bottom: .5rem; }
+    .q-text { font-size: 16px; font-weight: 500; color: var(--color-text-primary); line-height: 1.6; }
+    .q-scene { margin-top: .75rem; padding: .75rem 1rem; background: var(--color-background-secondary); border-radius: var(--border-radius-md); border-left: 2.5px solid var(--bw-red); font-size: 13px; color: var(--color-text-secondary); line-height: 1.65; }
+
+    /* options */
+    .opts { display: flex; flex-direction: column; gap: 8px; margin-top: 1.25rem; }
+    .opt { display: flex; align-items: flex-start; gap: 12px; padding: .875rem 1rem; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); background: var(--color-background-primary); cursor: pointer; text-align: left; font-family: var(--font-sans); width: 100%; transition: border-color .15s, background .15s; }
+    .opt:hover { background: var(--color-background-secondary); border-color: var(--color-border-secondary); }
+    .opt.sel { border-color: var(--bw-red); background: var(--bw-red-light); }
+    .opt-ltr { font-size: 12px; font-weight: 500; color: var(--color-text-tertiary); min-width: 16px; padding-top: 2px; }
+    .opt.sel .opt-ltr { color: var(--bw-red-text); }
+    .opt-txt { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; }
+
+    /* nav */
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; }
+    .btn-back { font-size: 14px; color: var(--color-text-secondary); background: none; border: 0.5px solid var(--color-border-tertiary); padding: 8px 16px; border-radius: var(--border-radius-md); cursor: pointer; font-family: var(--font-sans); }
+    .btn-back:hover { background: var(--color-background-secondary); }
+    .btn-next { font-size: 14px; font-weight: 500; color: var(--bw-red-text); background: none; border: 0.5px solid var(--bw-red); padding: 8px 22px; border-radius: var(--border-radius-md); cursor: pointer; font-family: var(--font-sans); }
+    .btn-next:hover { background: var(--bw-red-light); }
+    .btn-next:disabled { opacity: .3; cursor: not-allowed; }
+
+    /* result */
+    .res { display: none; padding: 1.5rem 0; max-width: 640px; margin: 0 auto; font-family: var(--font-sans); }
+    .type-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 5px 14px; border-radius: 20px; margin-bottom: 1rem; }
+    .res-title { font-size: 21px; font-weight: 500; color: var(--color-text-primary); line-height: 1.45; margin-bottom: 1rem; }
+    .res-body { font-size: 15px; color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 1.5rem; }
+    .res-body p { margin-bottom: .9rem; }
+    .res-body strong { font-weight: 500; color: var(--color-text-primary); }
+
+    /* axis card */
+    .axis-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem 1.25rem; margin-bottom: 1.5rem; border: 0.5px solid var(--color-border-tertiary); }
+    .axis-head { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: .04em; margin-bottom: 12px; }
+    .axis-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .axis-row:last-child { margin-bottom: 0; }
+    .axis-label { font-size: 13px; color: var(--color-text-secondary); min-width: 130px; display: flex; align-items: center; gap: 5px; }
+    .axis-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .axis-track { flex: 1; height: 6px; background: var(--color-background-primary); border-radius: 3px; overflow: hidden; border: 0.5px solid var(--color-border-tertiary); }
+    .axis-fill { height: 100%; border-radius: 3px; transition: width .9s ease; }
+    .axis-score { font-size: 12px; color: var(--color-text-tertiary); min-width: 36px; text-align: right; }
+
+    /* cta */
+    .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.25rem; }
+    .cta-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; background: var(--color-background-primary); }
+    .cta-brand { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 10px; display: inline-block; margin-bottom: .6rem; }
+    .cta-bw { background: var(--bw-red-light); color: var(--bw-red-text); border: 0.5px solid var(--bw-red); }
+    .cta-mm { background: var(--mm-green-light); color: var(--mm-green-text); border: 0.5px solid var(--mm-green); }
+    .cta-card h3 { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: .4rem; line-height: 1.5; }
+    .cta-card p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.65; margin-bottom: .9rem; }
+    .cta-btn-bw { display: inline-block; font-size: 13px; font-weight: 500; color: var(--bw-red-text); background: none; border: 0.5px solid var(--bw-red); padding: 7px 14px; border-radius: var(--border-radius-md); cursor: pointer; font-family: var(--font-sans); text-decoration: none; }
+    .cta-btn-bw:hover { background: var(--bw-red-light); }
+    .cta-btn-mm { display: inline-block; font-size: 13px; font-weight: 500; color: var(--mm-green-text); background: none; border: 0.5px solid var(--mm-green); padding: 7px 14px; border-radius: var(--border-radius-md); cursor: pointer; font-family: var(--font-sans); text-decoration: none; }
+    .cta-btn-mm:hover { background: var(--mm-green-light); }
+
+    /* bottom row */
+    .bot-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bot-btn { font-size: 13px; color: var(--color-text-secondary); background: none; border: 0.5px solid var(--color-border-tertiary); padding: 7px 14px; border-radius: var(--border-radius-md); cursor: pointer; font-family: var(--font-sans); display: flex; align-items: center; gap: 6px; }
+    .bot-btn:hover { background: var(--color-background-secondary); }
+
+    @media (max-width: 480px) {
+      body { padding: 0.5rem; }
+      .cta-grid { grid-template-columns: 1fr; }
+      .hdr h1 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+
+<h2 class="sr-only">AI股判斷力健診：商周 × 財經M平方聯名測驗，測出你判斷AI股的投資盲點</h2>
+
+<div class="wrap" id="quizWrap">
+  <div class="brand-bar">
+    <span class="brand-pill bw-pill">商周</span>
+    <span class="x-sep">×</span>
+    <span class="brand-pill mm-pill">財經M平方</span>
+  </div>
+  <div class="hdr">
+    <h1>AI股判斷力健診</h1>
+    <p>6道情境題，找出你判斷AI股的真實盲點<br>不考知識，只看你怎麼做決定</p>
+  </div>
+
+  <div class="prog-meta">
+    <span id="progTxt">題目 1／6</span>
+    <span id="progPct">0%</span>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+
+  <div class="q-card" id="qCard">
+    <div class="q-tag" id="qTag"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="q-scene" id="qScene" style="display:none"></div>
+    <div class="opts" id="optsWrap"></div>
+  </div>
+
+  <div class="nav">
+    <button class="btn-back" id="btnBack" onclick="goBack()"><i class="ti ti-arrow-left" aria-hidden="true"></i> 上一題</button>
+    <button class="btn-next" id="btnNext" onclick="goNext()" disabled>下一題 <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+  </div>
+</div>
+
+<div class="res" id="resWrap">
+  <div class="brand-bar">
+    <span class="brand-pill bw-pill">商周</span>
+    <span class="x-sep">×</span>
+    <span class="brand-pill mm-pill">財經M平方</span>
+  </div>
+  <div id="typeBadgeWrap"></div>
+  <div class="res-title" id="resTitle"></div>
+  <div class="res-body" id="resBody"></div>
+
+  <div class="axis-card">
+    <div class="axis-head">你的雙維度分析結果</div>
+    <div class="axis-row">
+      <div class="axis-label"><span class="axis-dot" style="background:var(--bw-red)"></span>商業邏輯（商周）</div>
+      <div class="axis-track"><div class="axis-fill" id="axLogic" style="background:var(--bw-red);width:0%"></div></div>
+      <div class="axis-score" id="axLogicScore"></div>
+    </div>
+    <div class="axis-row">
+      <div class="axis-label"><span class="axis-dot" style="background:var(--mm-green)"></span>總經數據（M平方）</div>
+      <div class="axis-track"><div class="axis-fill" id="axData" style="background:var(--mm-green);width:0%"></div></div>
+      <div class="axis-score" id="axDataScore"></div>
+    </div>
+  </div>
+
+  <div class="cta-grid" id="ctaGrid"></div>
+
+  <div class="bot-row">
+    <button class="bot-btn" onclick="copyResult()"><i class="ti ti-copy" aria-hidden="true"></i> 複製結果分享</button>
+    <button class="bot-btn" onclick="restart()"><i class="ti ti-refresh" aria-hidden="true"></i> 重新測驗</button>
+  </div>
+</div>
+
+<script>
+const Qs=[
+  {tag:"Q1　情境判斷",text:"你看到這則新聞，第一反應是？",scene:"「某台灣AI伺服器廠宣布拿到美系大廠訂單，股價單日漲停。」",opts:[
+    {l:"A",t:"追進，訂單確認就是基本面支撐。",lo:0,da:0},
+    {l:"B",t:"先查這家公司毛利率和客戶集中度，看是不是真的賺到錢。",lo:2,da:0},
+    {l:"C",t:"先看半導體設備出貨數據，確認產業景氣再決定。",lo:0,da:2},
+    {l:"D",t:"等回檔再說，漲停不追。",lo:0,da:0}
+  ]},
+  {tag:"Q2　指標判讀",text:"這兩個數字，你比較在意哪個？",scene:"同一家AI晶片公司：本季EPS創新高 vs 研發費用佔比從20%降到12%",opts:[
+    {l:"A",t:"EPS創新高，代表現在真的在賺錢。",lo:0,da:0},
+    {l:"B",t:"研發費用下降讓我擔心，護城河可能在縮小。",lo:2,da:0},
+    {l:"C",t:"兩個都重要，但我不確定哪個更關鍵。",lo:1,da:1},
+    {l:"D",t:"我通常不看這些，看技術線型比較快。",lo:0,da:0}
+  ]},
+  {tag:"Q3　景氣判斷",text:"你朋友說AI股快到頂了，你怎麼判斷他說的對不對？",scene:"",opts:[
+    {l:"A",t:"看股價有沒有跌破季線。",lo:0,da:0},
+    {l:"B",t:"查全球科技大廠的資本支出成長率，錢有沒有真的在投入。",lo:0,da:2},
+    {l:"C",t:"看媒體討論熱度，太多人在講可能快到頂。",lo:0,da:0},
+    {l:"D",t:"說不準，我通常不猜這種問題。",lo:0,da:0}
+  ]},
+  {tag:"Q4　財報解讀",text:"你持有的AI概念股剛公布財報：營收成長30%，但自由現金流是負的。你怎麼看？",scene:"",opts:[
+    {l:"A",t:"營收成長就好，負現金流是擴張期正常現象。",lo:0,da:0},
+    {l:"B",t:"要看負現金流是因為投資還是虧損，性質完全不同。",lo:2,da:0},
+    {l:"C",t:"負現金流就是警訊，先減碼觀察。",lo:1,da:0},
+    {l:"D",t:"我沒有在看現金流這個指標。",lo:0,da:0}
+  ]},
+  {tag:"Q5　總經反應",text:"聯準會突然釋出鷹派訊號，你的AI持股你怎麼辦？",scene:"「市場擔心升息預期回來，科技股普遍下跌2%。」",opts:[
+    {l:"A",t:"先觀望，等市場情緒穩定。",lo:0,da:0},
+    {l:"B",t:"確認AI產業資本支出方向有沒有改變，沒有就不動。",lo:0,da:2},
+    {l:"C",t:"直接減碼，升息對科技股不利。",lo:0,da:1},
+    {l:"D",t:"我對總經訊號不太敏感，通常不因此調整。",lo:0,da:0}
+  ]},
+  {tag:"Q6　選股依據",text:"選AI股，你最主要的依據是什麼？",scene:"",opts:[
+    {l:"A",t:"新聞和社群討論的熱度。",lo:0,da:0},
+    {l:"B",t:"法說會和財報數字。",lo:2,da:0},
+    {l:"C",t:"總經指標和產業景氣位置。",lo:0,da:2},
+    {l:"D",t:"技術線型和籌碼。",lo:0,da:0}
+  ]}
+];
+
+const TYPES={
+  eagle:{
+    label:"獵鷹型",icon:"ti-crosshair",
+    badgeBg:"#EEEDFE",badgeColor:"#3C3489",badgeBorder:"#534AB7",
+    title:"你看AI股的方式，已經贏過九成散戶",
+    body:`<p>你不追漲停、不信新聞稿、會查財報也會看總經數據。這種判斷方式在台股裡是少數。</p><p>但獵鷹型有一個隱性風險：<strong>過度自信會讓你忽略你沒看到的變數。</strong> AI產業的變速比過去任何科技週期都快，上一季的護城河可能這一季已被繞過。</p><p>你需要的不是更多知識，而是更快的數據更新速度，和一個能挑戰你既有判斷的外部視角。</p>`,
+    bwTitle:"持續精進：每週財報更新",bwBody:"CEO財報業師張明輝每週用三張財報重新檢視一家AI企業體質，讓你的判斷框架不斷被挑戰。",
+    mmTitle:"即時訊號：景氣同步追蹤",mmBody:"M平方 MAX即時追蹤全球科技CAPEX與半導體景氣指標，確保你的判斷永遠有數據底氣。"
+  },
+  story:{
+    label:"故事型",icon:"ti-book",
+    badgeBg:"#FBEAED",badgeColor:"#7A0012",badgeBorder:"#C0001E",
+    title:"你知道這家公司好，但你不知道現在該不該買",
+    body:`<p>你看得懂產業邏輯，知道哪家公司有護城河、哪家只是蹭題材。這個能力很珍貴。</p><p>但你可能有過這種經驗：<strong>選對了公司，卻在錯的時間進場，結果抱了很久才解套。</strong></p><p>問題不是你選錯股，是你的決策缺少一個維度——總體經濟的景氣位置。商業邏輯告訴你選誰，總經數據告訴你選什麼時候。你目前只有前半段。</p>`,
+    bwTitle:"你已具備：產業邏輯判斷",bwBody:"商周財富備忘錄持續強化你的財報解讀能力，讓你對公司體質的判斷更有把握。",
+    mmTitle:"你需要補上：景氣位置判斷",mmBody:"全球科技巨頭資本支出趨勢圖——M平方 MAX提供即時更新，讓你知道產業大錢什麼時候真的在流入。"
+  },
+  signal:{
+    label:"訊號型",icon:"ti-antenna",
+    badgeBg:"#E1F5EE",badgeColor:"#085041",badgeBorder:"#0F6E56",
+    title:"你看得懂大趨勢，但你選不到對的公司",
+    body:`<p>當別人還在看新聞猜方向，你已經在看CAPEX數據和半導體出貨量了。你知道景氣在哪個位置。</p><p>但有個問題你可能遇過：<strong>產業在漲，你選的公司卻沒漲，或漲得比別人少。</strong></p><p>總經數據告訴你對的產業，但沒告訴你對的公司。同樣在AI供應鏈裡，有人賺真實獲利，有人靠題材撐估值——景氣一轉向，體質差的先崩。</p>`,
+    bwTitle:"你需要補上：財報體質篩選",bwBody:"研發費用佔比、自由現金流、毛利率趨勢——商周張明輝每週帶你用這三個指標掃描AI概念股。",
+    mmTitle:"你已具備：總經趨勢判斷",mmBody:"M平方 MAX持續強化你的景氣判斷能力，讓你的產業方向判斷更即時、更有據可查。"
+  },
+  trend:{
+    label:"跟風型",icon:"ti-waves",
+    badgeBg:"#F1EFE8",badgeColor:"#444441",badgeBorder:"#888780",
+    title:"你的決策來源，和接到最後一棒的人一樣——這不是你的錯",
+    body:`<p>台灣超過八成的散戶投資決策來自新聞、社群和朋友推薦。你不是例外，你是多數。</p><p><strong>沒有人天生會看財報，也沒有人天生懂總經數據。</strong>問題不是你不努力，是手上沒有對的工具。</p><p>消息永遠比你晚，感覺永遠跟著情緒走。你現在只需要養成兩個習慣：追股前先問自由現金流是否為正，想賣股前先查科技CAPEX是否還在成長。</p>`,
+    bwTitle:"起點一：看懂財報體質",bwBody:"商周財富備忘錄用白話文帶你看懂三張財報，每週一篇15分鐘，從自由現金流開始建立判斷力。",
+    mmTitle:"起點二：讀懂景氣位置",mmBody:"M平方 MAX把最關鍵的總經指標整理成一張圖，不需要是經濟學家，一眼看懂產業在哪個位置。"
+  }
+};
+
+let cur=0,ans=Array(6).fill(null),lastType='';
+
+function render(){
+  const q=Qs[cur];
+  document.getElementById('qTag').textContent=q.tag;
+  document.getElementById('qText').textContent=q.text;
+  const sc=document.getElementById('qScene');
+  if(q.scene){sc.textContent=q.scene;sc.style.display='block'}else{sc.style.display='none'}
+  const ow=document.getElementById('optsWrap');
+  ow.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'+(ans[cur]===i?' sel':'');
+    b.innerHTML=`<span class="opt-ltr">${o.l}</span><span class="opt-txt">${o.t}</span>`;
+    b.onclick=()=>pick(i);
+    ow.appendChild(b);
+  });
+  const pct=Math.round((cur/6)*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progTxt').textContent='題目 '+(cur+1)+'／6';
+  document.getElementById('progPct').textContent=pct+'%';
+  document.getElementById('btnBack').style.visibility=cur===0?'hidden':'visible';
+  const nb=document.getElementById('btnNext');
+  nb.disabled=ans[cur]===null;
+  nb.innerHTML=cur===5?'查看診斷結果 <i class="ti ti-chart-bar" aria-hidden="true"></i>':'下一題 <i class="ti ti-arrow-right" aria-hidden="true"></i>';
+}
+
+function pick(i){
+  ans[cur]=i;
+  document.querySelectorAll('.opt').forEach((b,idx)=>b.classList.toggle('sel',idx===i));
+  document.getElementById('btnNext').disabled=false;
+}
+
+function goNext(){
+  if(ans[cur]===null)return;
+  if(cur<5){cur++;render()}else{showResult()}
+}
+
+function goBack(){if(cur>0){cur--;render()}}
+
+function showResult(){
+  let lo=0,da=0;
+  ans.forEach((a,qi)=>{if(a!==null){lo+=Qs[qi].opts[a].lo;da+=Qs[qi].opts[a].da}});
+  const max=12;
+  const tk=(lo>=4&&da>=4)?'eagle':(lo>=4&&da<4)?'story':(lo<4&&da>=4)?'signal':'trend';
+  lastType=TYPES[tk].label;
+  const T=TYPES[tk];
+
+  document.getElementById('quizWrap').style.display='none';
+  const rw=document.getElementById('resWrap');
+  rw.style.display='block';
+
+  document.getElementById('typeBadgeWrap').innerHTML=`<div class="type-badge" style="background:${T.badgeBg};color:${T.badgeColor};border:0.5px solid ${T.badgeBorder}"><i class="ti ${T.icon}" aria-hidden="true"></i> ${T.label}</div>`;
+  document.getElementById('resTitle').textContent=T.title;
+  document.getElementById('resBody').innerHTML=T.body;
+
+  const loPct=Math.round((lo/max)*100);
+  const daPct=Math.round((da/max)*100);
+  setTimeout(()=>{
+    document.getElementById('axLogic').style.width=Math.max(loPct,4)+'%';
+    document.getElementById('axData').style.width=Math.max(daPct,4)+'%';
+  },120);
+  document.getElementById('axLogicScore').textContent=lo+'／'+max;
+  document.getElementById('axDataScore').textContent=da+'／'+max;
+
+  document.getElementById('ctaGrid').innerHTML=`
+    <div class="cta-card">
+      <span class="cta-brand cta-bw">商周 財富備忘錄</span>
+      <h3>${T.bwTitle}</h3>
+      <p>${T.bwBody}</p>
+      <a class="cta-btn-bw" href="https://www.businessweekly.com.tw/PLACEHOLDER" target="_blank" rel="noopener">免費體驗 →</a>
+    </div>
+    <div class="cta-card">
+      <span class="cta-brand cta-mm">財經M平方 MAX</span>
+      <h3>${T.mmTitle}</h3>
+      <p>${T.mmBody}</p>
+      <a class="cta-btn-mm" href="https://www.macromicro.me/PLACEHOLDER" target="_blank" rel="noopener">免費體驗 →</a>
+    </div>`;
+}
+
+function copyResult(){
+  const t=document.getElementById('resTitle');
+  if(t){
+    const txt=`商周 × 財經M平方｜AI股判斷力健診\n我的結果：${lastType}\n「${t.textContent}」\n\n你的AI股判斷力如何？來測看看 →`;
+    navigator.clipboard.writeText(txt).catch(()=>{});
+  }
+}
+
+function restart(){
+  cur=0;ans=Array(6).fill(null);
+  document.getElementById('resWrap').style.display='none';
+  document.getElementById('quizWrap').style.display='block';
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
